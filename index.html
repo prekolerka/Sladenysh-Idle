@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сладёныш копит на квартиру</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <div>
+        <p class="eyebrow">Вахтовый idle/clicker</p>
+        <h1>Сладёныш копит на квартиру</h1>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span>Деньги</span>
+          <strong id="moneyText">0 ₽</strong>
+        </div>
+        <div class="stat">
+          <span>Доход</span>
+          <strong id="incomeText">0 ₽/сек</strong>
+        </div>
+        <div class="stat">
+          <span>До квартиры</span>
+          <strong id="goalText">0%</strong>
+        </div>
+        <div class="stat">
+          <span>Цель</span>
+          <strong>6 000 000 ₽</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <section class="panel">
+        <div class="panel-title">
+          <h2>Улучшения</h2>
+          <span>доход в секунду</span>
+        </div>
+        <div id="upgradesList" class="list"></div>
+      </section>
+
+      <section class="center-stage">
+        <div class="scene">
+          <div class="collection-strip" aria-label="Купленные вещи">
+            <img id="item-pizza" class="collectible" src="assets/pizza.png" alt="Пицца">
+            <img id="item-game" class="collectible" src="assets/game.png" alt="Новая игра">
+            <img id="item-fishing" class="collectible" src="assets/rybalka.png" alt="Рыбалка">
+            <img id="item-nature" class="collectible" src="assets/priroda.png" alt="Природа">
+            <img id="item-bike" class="collectible" src="assets/velik.png" alt="Велосипед">
+            <img id="item-car" class="collectible" src="assets/car.png" alt="Машина">
+            <img id="item-furniture" class="collectible" src="assets/mebel.png" alt="Мебель">
+            <img id="item-computer" class="collectible" src="assets/comp.png" alt="Компьютер">
+          </div>
+
+          <img class="hero-image" src="assets/player1.png" alt="Сладёныш">
+
+          <button id="moneyButton" class="money-button" type="button" aria-label="Кликнуть по пачке денег">
+            <img src="assets/money.png" alt="">
+            <span class="click-label">Клик!</span>
+          </button>
+
+          <div id="floatingTexts" class="floating-texts"></div>
+        </div>
+
+        <div class="apartment-box">
+          <div class="apartment-header">
+            <span>Будущая квартира</span>
+            <strong id="apartmentProgressText">0 / 6 000 000 ₽</strong>
+          </div>
+          <div class="progress-track">
+            <div id="apartmentProgressBar" class="progress-fill"></div>
+          </div>
+          <div class="apartment-visual">
+            <img id="apartmentImage" src="assets/kv1.png" alt="Прогресс квартиры">
+            <p id="apartmentHint">Пока это мечта, но уже с фундаментом.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <h2>Покупки</h2>
+          <span>уют и коллекция</span>
+        </div>
+        <div id="purchasesList" class="list"></div>
+      </section>
+    </main>
+
+    <section class="bottom-row">
+      <div class="achievements">
+        <div class="panel-title">
+          <h2>Достижения</h2>
+          <span id="achievementCount">0/5</span>
+        </div>
+        <div id="achievementsList" class="achievements-list"></div>
+      </div>
+
+      <div class="controls">
+        <p id="messageText">Сладёныш готов к первой смене.</p>
+        <button id="resetButton" class="danger-button" type="button">Сбросить прогресс</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="eventModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="eventTitle">
+    <div class="modal-card">
+      <p class="eyebrow">Случайное событие</p>
+      <h2 id="eventTitle">Событие</h2>
+      <p id="eventDescription">Описание события</p>
+      <div class="modal-actions">
+        <button id="acceptEventButton" type="button">Согласиться</button>
+        <button id="declineEventButton" class="secondary-button" type="button">Отказаться</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
